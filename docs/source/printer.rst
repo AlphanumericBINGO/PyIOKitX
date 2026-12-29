@@ -20,9 +20,7 @@ Throughout this tutorial, you will learn how to:
 * Present structured data using tables.
 * Combine everything into a complete terminal application.
 
-.. contents::
-   :local:
-   :depth: 2
+
 
 Installation and Setup
 ----------------------

@@ -23,9 +23,6 @@ Throughout this tutorial, you will learn how to:
 * Access colour reference documentation.
 * Integrate colours into Printer applications.
 
-.. contents::
-   :local:
-   :depth: 2
 
 
 Installation and Setup
