@@ -24,6 +24,8 @@ Create a ``Printer`` instance to use its terminal-output features:
    printer = Printer()
    printer.printl("Hello from PyIOKitX!")
 
+For more detailed information, see the :doc:`Printer Documentation <printer>`
+
 Working with colours
 --------------------
 

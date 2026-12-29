@@ -27,6 +27,8 @@ Getting started
 
    installation
    usage
+   printer
+   colors
 
 API reference
 -------------
