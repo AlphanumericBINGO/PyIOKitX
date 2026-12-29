@@ -1,0 +1,41 @@
+[project]
+name = "PyIOKitX"
+version = "1.5.4"
+description = "A Python toolkit for building colourful and interactive CLI applications"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "aenum>=3.1.18",
+    "art>=6.5",
+    "dnspython>=2.9.2",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "psutil>=7.2.2",
+    "pyfiglet>=1.0.4",
+    "questionary>=2.1.1",
+    "requests>=2.34.2",
+    "rich>=15.0.0",
+    "typer>=0.29.5",
+]
+[project.optional-dependencies]
+fun = [
+    "pokemon>=0.36",
+    "cowsay>=6.1",
+    "pyjokes>=0.8.3",
+]
+
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "furo>=2025.12.19",
+    "pdoc>=16.0.0",
+    "pytest>=9.2.0",
+    "sphinx>=9.1.1",
+]
+
+[tool.uv.build-backend]
+module-name = "pyiokit"
