@@ -1,6 +1,6 @@
 [project]
 name = "PyIOKitX"
-version = "1.5.4"
+version = "1.5.5"
 description = "A Python toolkit for building colourful and interactive CLI applications"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -17,6 +17,10 @@ dependencies = [
     "rich>=15.0.0",
     "typer>=0.29.5",
 ]
+
+[project.scripts]
+pyiokitx = "pyiokit.__main__:main"
+
 [project.optional-dependencies]
 fun = [
     "pokemon>=0.36",
