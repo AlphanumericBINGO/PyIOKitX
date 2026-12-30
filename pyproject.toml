@@ -1,6 +1,6 @@
 [project]
 name = "PyIOKitX"
-version = "1.5.7"
+version = "1.5.8"
 description = "A Python toolkit for building colourful and interactive CLI applications"
 readme = "README.md"
 requires-python = ">=3.12"
