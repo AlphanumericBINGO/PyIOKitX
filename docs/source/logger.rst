@@ -845,45 +845,45 @@ The resulting format includes the enabled fields, separated by `|`.
 
 Formatter Arguments
 ^^^^^^^^^^^^^^^^^^^
-
-+---------------------+---------+--------------------------------------+
-| Argument            | Default | Description                          |
-+=====================+=========+======================================+
-| separator           | ``" - "`` | Separator between fields.          |
-+---------------------+---------+--------------------------------------+
-| show_time           | True    | Include timestamp.                   |
-+---------------------+---------+--------------------------------------+
-| time_template       | ``"%H:%M:%S"`` | Timestamp format.              |
-+---------------------+---------+--------------------------------------+
-| show_relative_time  | False   | Include elapsed milliseconds.        |
-+---------------------+---------+--------------------------------------+
-| show_level          | True    | Include level name.                  |
-+---------------------+---------+--------------------------------------+
-| show_level_num      | False   | Include numeric level.               |
-+---------------------+---------+--------------------------------------+
-| show_name           | False   | Include logger name.                 |
-+---------------------+---------+--------------------------------------+
-| show_process        | False   | Include process ID.                  |
-+---------------------+---------+--------------------------------------+
-| show_process_name   | False   | Include process name.                |
-+---------------------+---------+--------------------------------------+
-| show_thread         | False   | Include thread name.                 |
-+---------------------+---------+--------------------------------------+
-| show_thread_id      | False   | Include thread ID.                   |
-+---------------------+---------+--------------------------------------+
-| show_task_name      | False   | Include asyncio task name.           |
-+---------------------+---------+--------------------------------------+
-| show_path           | False   | Include full source path and line.   |
-+---------------------+---------+--------------------------------------+
-| show_location       | False   | Include filename and line.           |
-+---------------------+---------+--------------------------------------+
-| show_module         | False   | Include module name.                 |
-+---------------------+---------+--------------------------------------+
-| show_func           | False   | Include function name.               |
-+---------------------+---------+--------------------------------------+
-| show_event          | False   | Include custom event_name field.     |
-+---------------------+---------+--------------------------------------+
-
++----------------------+---------+------------------------------------------+
+| Argument             | Default | Description                              |
++======================+=========+==========================================+
+| separator            | " - "   | Separates enabled formatting fields.    |
++----------------------+---------+------------------------------------------+
+| show_time            | True    | Includes the timestamp.                 |
++----------------------+---------+------------------------------------------+
+| time_template        | %H:%M:%S| Timestamp formatting template.           |
++----------------------+---------+------------------------------------------+
+| show_relative_time   | False   | Includes relative logging time.          |
++----------------------+---------+------------------------------------------+
+| show_level           | True    | Includes the logging level name.         |
++----------------------+---------+------------------------------------------+
+| show_level_num       | False   | Includes the numeric logging level.      |
++----------------------+---------+------------------------------------------+
+| show_name            | False   | Includes the logger name.                |
++----------------------+---------+------------------------------------------+
+| show_process         | False   | Includes the process ID.                |
++----------------------+---------+------------------------------------------+
+| show_process_name    | False   | Includes the process name.              |
++----------------------+---------+------------------------------------------+
+| show_thread          | False   | Includes the thread name.               |
++----------------------+---------+------------------------------------------+
+| show_thread_id       | False   | Includes the thread ID.                 |
++----------------------+---------+------------------------------------------+
+| show_task_name       | False   | Includes the asyncio task name.         |
++----------------------+---------+------------------------------------------+
+| show_path            | False   | Includes the full source file path.     |
++----------------------+---------+------------------------------------------+
+| show_location        | False   | Includes filename and line number.      |
++----------------------+---------+------------------------------------------+
+| show_module          | False   | Includes the module name.               |
++----------------------+---------+------------------------------------------+
+| show_func            | False   | Includes the function name.             |
++----------------------+---------+------------------------------------------+
+| show_event           | False   | Includes the event_name field.          |
++----------------------+---------+------------------------------------------+
+| **kwargs             | —       | Includes additional LogRecord fields.   |
++----------------------+---------+------------------------------------------+
 Timestamp Formatting
 ^^^^^^^^^^^^^^^^^^^^
 
@@ -1530,4 +1530,5 @@ Continue exploring the other PyIOKitX components:
 * :doc:`Usage guide <usage>` - Explore the general usage of PyIOKitX.
 * :doc:`Fun reference <fun>` - Explore the optional Fun dependency
 * :doc:`System reference <system>` - Explore the system class, a binding of os, sys, shutil, and platform.
+* :doc:`Utils reference <utils>` - Explore the general-purpose utilities in PyIOKitX
 * :doc:`API reference <api>` - Explore the available classes and methods.

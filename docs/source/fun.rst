@@ -43,13 +43,13 @@ automatically display their results through it.
 
 .. code-block:: python
 
-   from pyiokit import Fun, Printer
+   from pyiokit import Fun, Printer, Category
 
    printer = Printer()
    fun = Fun(printer=printer)
 
    fun.fortune()
-   fun.rand_joke()
+   fun.rand_joke(category=Category.CHUCK)
 
 The methods still return their generated content, allowing you to
 store or process the results.
@@ -57,7 +57,7 @@ store or process the results.
 .. note::
 
    Not every method uses the printer. For example, ``jokenator()``
-   yields jokes, ``pokemon_random()`` returns a dictionary, and
+   yields jokes as an iterable, ``pokemon_random()`` returns a dictionary, and
    ``xkcd()`` and ``secret()`` open a web browser.
 
 Optional Dependencies
@@ -101,7 +101,8 @@ Use ``rand_joke()`` to retrieve a random joke.
 You can specify a category and language:
 
 .. code-block:: python
-
+   from pyjokes import Category #Fun is already there.
+   
    fun.rand_joke(category=Category.CHUCK)
    fun.rand_joke(category=Category.NEUTRAL, language="en")
 
@@ -505,8 +506,12 @@ Fun
 Related Documentation
 ---------------------
 
-* :doc:`printer` - Terminal output and interactive CLI tools.
-* :doc:`colors` - Colour conversion and terminal styling.
-* :doc:`ascii` - ASCII art generation.
-* :doc:`system` - Operating system utilities.
-* :doc:`logger` - Logging and file output.
+* :doc:`Printer tutorial <printer>` - Learn how to create colourful
+  and interactive terminal applications.
+* :doc:`Color reference <color>` - Explore how colors work in PyIOKitX.
+* :doc:`ASCII guide <ascii>` - ASCII implementations in PyIOKitX.
+* :doc:`Logger guide <logger>` - A guide to logging with PyIOKitX.
+* :doc:`Usage guide <usage>` - Explore the general usage of PyIOKitX.
+* :doc:`System reference <system>` - Explore the system class, a binding of os, sys, shutil, and platform.
+* :doc:`Utils reference <utils>` - Explore the general-purpose utilities in PyIOKitX
+

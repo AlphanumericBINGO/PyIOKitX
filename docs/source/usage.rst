@@ -81,6 +81,7 @@ Continue exploring the other PyIOKitX components:
 * :doc:`Usage guide <usage>` - Explore the general usage of PyIOKitX.
 * :doc:`Fun reference <fun>` - Explore the optional Fun dependency
 * :doc:`System reference <system>` - Explore the system class, a binding of os, sys, shutil, and platform.
+* :doc:`Utils reference <utils>` - Explore the general-purpose utilities in PyIOKitX
 
 ----------------------------------------------------------------------
 More detail about the available classes and methods is provided in the

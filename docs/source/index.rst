@@ -33,6 +33,7 @@ Getting started
    system
    logger  
    fun
+   utils
 
 API reference
 -------------

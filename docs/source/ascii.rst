@@ -130,5 +130,6 @@ Continue exploring the other PyIOKitX components:
 * :doc:`Logger guide <logger>` - A guide to logging with PyIOKitX.
 * :doc:`Usage guide <usage>` - Explore the general usage of PyIOKitX.
 * :doc:`Fun reference <fun>` - Explore the optional Fun dependency
+* :doc:`Utils reference <utils>` - Explore the general-purpose utilities in PyIOKitX
 * :doc:`System reference <system>` - Explore the system class, a binding of os, sys, shutil, and platform.
 * :doc:`API reference <api>` - Explore the available classes and methods.
