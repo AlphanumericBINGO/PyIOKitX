@@ -707,19 +707,19 @@ The ``when`` argument determines the time unit used for rotation.
 
 Common options include:
 
-+----------+----------------------------------+
-| Value    | Meaning                          |
-+==========+==================================+
-| ``S``    | Seconds                          |
-+----------+----------------------------------+
-| ``M``    | Minutes                          |
-+----------+----------------------------------+
-| ``H``    | Hours                            |
-+----------+----------------------------------+
-| ``D``    | Days                             |
-+----------+----------------------------------+
-| ``midnight`` | Rotate at midnight           |
-+----------+----------------------------------+
++--------------+----------------------------------+
+| Value        | Meaning                          |
++==============+==================================+
+| ``S``        | Seconds                          |
++--------------+----------------------------------+
+| ``M``        | Minutes                          |
++--------------+----------------------------------+
+| ``H``        | Hours                            |
++--------------+----------------------------------+
+| ``D``        | Days                             |
++--------------+----------------------------------+
+| ``midnight`` | Rotate at midnight               |
++--------------+----------------------------------+
 
 For example, to rotate every six hours:
 
@@ -843,47 +843,90 @@ The ``set_formatter()`` method accepts several keyword-only options.
 
 The resulting format includes the enabled fields, separated by `|`.
 
+
 Formatter Arguments
-^^^^^^^^^^^^^^^^^^^
-+----------------------+---------+------------------------------------------+
-| Argument             | Default | Description                              |
-+======================+=========+==========================================+
-| separator            | " - "   | Separates enabled formatting fields.    |
-+----------------------+---------+------------------------------------------+
-| show_time            | True    | Includes the timestamp.                 |
-+----------------------+---------+------------------------------------------+
-| time_template        | %H:%M:%S| Timestamp formatting template.           |
-+----------------------+---------+------------------------------------------+
-| show_relative_time   | False   | Includes relative logging time.          |
-+----------------------+---------+------------------------------------------+
-| show_level           | True    | Includes the logging level name.         |
-+----------------------+---------+------------------------------------------+
-| show_level_num       | False   | Includes the numeric logging level.      |
-+----------------------+---------+------------------------------------------+
-| show_name            | False   | Includes the logger name.                |
-+----------------------+---------+------------------------------------------+
-| show_process         | False   | Includes the process ID.                |
-+----------------------+---------+------------------------------------------+
-| show_process_name    | False   | Includes the process name.              |
-+----------------------+---------+------------------------------------------+
-| show_thread          | False   | Includes the thread name.               |
-+----------------------+---------+------------------------------------------+
-| show_thread_id       | False   | Includes the thread ID.                 |
-+----------------------+---------+------------------------------------------+
-| show_task_name       | False   | Includes the asyncio task name.         |
-+----------------------+---------+------------------------------------------+
-| show_path            | False   | Includes the full source file path.     |
-+----------------------+---------+------------------------------------------+
-| show_location        | False   | Includes filename and line number.      |
-+----------------------+---------+------------------------------------------+
-| show_module          | False   | Includes the module name.               |
-+----------------------+---------+------------------------------------------+
-| show_func            | False   | Includes the function name.             |
-+----------------------+---------+------------------------------------------+
-| show_event           | False   | Includes the event_name field.          |
-+----------------------+---------+------------------------------------------+
-| **kwargs             | —       | Includes additional LogRecord fields.   |
-+----------------------+---------+------------------------------------------+
+^^^^^^^^^^^^^^^^^^
+
+The ``set_formatter()`` method accepts the following arguments:
+
+* ``separator`` (default: ``" - "``)
+  
+  Text used to separate enabled formatting fields.
+
+* ``show_time`` (default: ``True``)
+  
+  Includes the timestamp in the log message.
+
+* ``time_template`` (default: ``"%H:%M:%S"``)
+  
+  Defines the timestamp formatting template.
+
+* ``show_relative_time`` (default: ``False``)
+  
+  Includes milliseconds elapsed since the logging module was loaded.
+
+* ``show_level`` (default: ``True``)
+  
+  Includes the logging level name.
+
+* ``show_level_num`` (default: ``False``)
+  
+  Includes the numeric logging level.
+
+* ``show_name`` (default: ``False``)
+  
+  Includes the logger name.
+
+* ``show_process`` (default: ``False``)
+  
+  Includes the process ID.
+
+* ``show_process_name`` (default: ``False``)
+  
+  Includes the process name.
+
+* ``show_thread`` (default: ``False``)
+  
+  Includes the thread name.
+
+* ``show_thread_id`` (default: ``False``)
+  
+  Includes the thread ID.
+
+* ``show_task_name`` (default: ``False``)
+  
+  Includes the asyncio task name.
+
+* ``show_path`` (default: ``False``)
+  
+  Includes the full source file path and line number.
+
+* ``show_location`` (default: ``False``)
+  
+  Includes the source filename and line number.
+
+* ``show_module`` (default: ``False``)
+  
+  Includes the module name.
+
+* ``show_func`` (default: ``False``)
+  
+  Includes the function name.
+
+* ``show_event`` (default: ``False``)
+  
+  Includes the custom ``event_name`` field.
+
+* ``**kwargs``
+  
+  Allows additional ``LogRecord`` attributes to be included. Set each
+  custom field to ``True`` to include it in the formatted output.
+
+.. note::
+
+   Custom fields must exist on every logging record processed by the
+   formatter. Otherwise, Python's logging formatter may raise an error.
+
 Timestamp Formatting
 ^^^^^^^^^^^^^^^^^^^^
 
