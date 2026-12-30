@@ -1,6 +1,6 @@
 
-Logger
-======
+Logger Tutorial
+===============
 
 Introduction
 ------------

@@ -1,6 +1,6 @@
 
-Ascii
-=====
+Ascii Tutorial
+==============
 
 The ``Ascii`` class provides tools for displaying ASCII art and decorative
 terminal elements. It uses ``pyfiglet`` to generate large text designs and

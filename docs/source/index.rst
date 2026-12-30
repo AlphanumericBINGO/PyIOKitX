@@ -31,7 +31,7 @@ Getting started
    printer
    colors
    system
-   logger
+   logger  
 
 API reference
 -------------
