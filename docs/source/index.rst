@@ -32,6 +32,7 @@ Getting started
    colors
    system
    logger  
+   fun
 
 API reference
 -------------

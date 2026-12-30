@@ -1401,16 +1401,17 @@ useful Python standard-library utilities, helping you build
 applications that interact with their environment.
 
 
+
 Next Steps
 ----------
 
 Continue exploring the other PyIOKitX components:
 
-* :doc:`Printer tutorial <printer>` - Build colourful and
-  interactive terminal applications.
-* :doc:`Color tutorial <colors>` - Learn about colour creation
-  and conversion.
+* :doc:`Printer tutorial <printer>` - Learn how to create colourful
+  and interactive terminal applications.
+* :doc:`ASCII guide <ascii>` - ASCII implementations in PyIOKitX.
+* :doc:`Color reference <color>` - Explore how colors work in PyIOKitX.
 * :doc:`Logger guide <logger>` - A guide to logging with PyIOKitX.
 * :doc:`Usage guide <usage>` - Explore the general usage of PyIOKitX.
-* :doc:`Ascii guide <ascii>` - Explore the ASCII features of PyIOKitX
+* :doc:`Fun reference <fun>` - Explore the optional Fun dependency
 * :doc:`API reference <api>` - Explore the available classes and methods.

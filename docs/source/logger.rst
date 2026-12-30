@@ -841,7 +841,7 @@ The ``set_formatter()`` method accepts several keyword-only options.
        show_func=True
    )
 
-The resulting format includes the enabled fields, separated by `` | ``.
+The resulting format includes the enabled fields, separated by `|`.
 
 Formatter Arguments
 ^^^^^^^^^^^^^^^^^^^
@@ -1516,3 +1516,18 @@ External Resources
 * `Python Logging Levels <https://docs.python.org/3/library/logging.html#logging-levels>`_
 * `aenum Documentation <https://pypi.org/project/aenum/>`_
 * `PyIOKitX on PyPI <https://pypi.org/project/pyiokitx/>`_
+
+
+Next Steps
+----------
+
+Continue exploring the other PyIOKitX components:
+
+* :doc:`Printer tutorial <printer>` - Learn how to create colourful
+  and interactive terminal applications.
+* :doc:`ASCII guide <ascii>` - ASCII implementations in PyIOKitX.
+* :doc:`Color reference <color>` - Explore how colors work in PyIOKitX.
+* :doc:`Usage guide <usage>` - Explore the general usage of PyIOKitX.
+* :doc:`Fun reference <fun>` - Explore the optional Fun dependency
+* :doc:`System reference <system>` - Explore the system class, a binding of os, sys, shutil, and platform.
+* :doc:`API reference <api>` - Explore the available classes and methods.
