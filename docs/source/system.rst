@@ -1410,6 +1410,7 @@ Continue exploring the other PyIOKitX components:
   interactive terminal applications.
 * :doc:`Color tutorial <colors>` - Learn about colour creation
   and conversion.
+* :doc:`Logger guide <logger>` - A guide to logging with PyIOKitX.
 * :doc:`Usage guide <usage>` - Explore the general usage of PyIOKitX.
 * :doc:`Ascii guide <ascii>` - Explore the ASCII features of PyIOKitX
 * :doc:`API reference <api>` - Explore the available classes and methods.

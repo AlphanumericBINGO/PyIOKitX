@@ -27,9 +27,11 @@ Getting started
 
    installation
    usage
+   ascii
    printer
    colors
    system
+   logger
 
 API reference
 -------------
