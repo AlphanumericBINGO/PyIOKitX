@@ -50,5 +50,24 @@ The ``Ascii`` class provides ASCII-art utilities:
    ascii_art = Ascii()
    ascii_art.print_ascii("PyIOKitX")
 
+To find out more about ASCII, visit the :doc:`ASCII guide <ascii>` 
+
+
+System Settings
+---------------
+
+The ``System`` class provides access to system, os and global variables on your device.
+
+.. code-block:: python
+   
+   from pyiokit import System
+
+   home_dir = System.home() 
+
+   print(home_dir)
+
+To learn more about it, visit the :doc:`System guide <system>`
+
+----------------------------------------------------------------------
 More detail about the available classes and methods is provided in the
 :doc:`api` reference.

@@ -1304,5 +1304,8 @@ Continue exploring the other PyIOKitX components:
 
 * :doc:`Color tutorial <colors>` - Learn about colour creation,
   conversion and formatting.
+* :doc:`Ascii guide <usage>` - Learn about PyIOKitX's ASCII implementations.
+* :doc:`Logger guide <logger>` - A guide to logging with PyIOKitX.
 * :doc:`Usage guide <usage>` - Explore the general usage of PyIOKitX.
 * :doc:`API reference <api>` - Explore the available classes and methods.
+

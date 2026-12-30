@@ -29,6 +29,7 @@ Getting started
    usage
    printer
    colors
+   system
 
 API reference
 -------------
