@@ -1,8 +1,15 @@
+
 import webbrowser
 import random
+import secrets
+
 from enum import Enum
 from importlib import import_module
-from typing import Any, Iterator
+from typing import Any, Iterator, Sequence, TypeVar
+from string import digits, ascii_lowercase, ascii_uppercase
+
+
+T = TypeVar("T")
 
 
 class Category(Enum):
@@ -25,7 +32,7 @@ class Fun:
         self._printer = printer
 
     def _dependency(self, name: str) -> Any:
-        """Import an optional dependency when it is needed.
+        """Import an optional dependency when it is required.
 
         Args:
             name: Name of the module to import.
@@ -34,7 +41,7 @@ class Fun:
             The imported module.
 
         Raises:
-            ImportError: If the dependency is not installed.
+            ImportError: If the optional dependency is unavailable.
         """
         try:
             return import_module(name)
@@ -53,14 +60,19 @@ class Fun:
         Returns:
             The original content.
         """
-        if self._printer:
+        if self._printer is not None:
             self._printer.printl(content)
+
         return content
 
     # ---------- PYJOKES ----------
 
-    def rand_joke(self, category: Category = Category.ALL, language: str = "en") -> str:
-        """Get and display a random joke from PyJokes.
+    def rand_joke(
+        self,
+        category: Category = Category.ALL,
+        language: str = "en",
+    ) -> str:
+        """Retrieve and display a random joke from PyJokes.
 
         Args:
             category: Category of joke to retrieve.
@@ -70,9 +82,16 @@ class Fun:
             The selected joke.
         """
         pyjokes = self._dependency("pyjokes")
-        return self._output(pyjokes.get_joke(category=category.value, language=language))
 
-    def all_jokes(self, category: Category = Category.ALL, language: str = "en") -> str:
+        return self._output(
+            pyjokes.get_joke(category=category.value, language=language)
+        )
+
+    def all_jokes(
+        self,
+        category: Category = Category.ALL,
+        language: str = "en",
+    ) -> str:
         """Retrieve and display all jokes in a selected category.
 
         Args:
@@ -83,11 +102,21 @@ class Fun:
             All retrieved jokes joined into a single string.
         """
         pyjokes = self._dependency("pyjokes")
-        jokes = "\n".join(pyjokes.get_jokes(category=category.value, language=language))
+        jokes = "\n".join(
+            pyjokes.get_jokes(category=category.value, language=language)
+        )
+
         return self._output(jokes)
 
-    def jokenator(self, category: Category = Category.ALL, language: str = "en") -> Iterator[str]:
+    def jokenator(
+        self,
+        category: Category = Category.ALL,
+        language: str = "en",
+    ) -> Iterator[str]:
         """Generate jokes one at a time from PyJokes.
+
+        Unlike other output methods, this method yields jokes without
+        automatically displaying them through the configured Printer.
 
         Args:
             category: Category of jokes to retrieve.
@@ -96,12 +125,15 @@ class Fun:
         Yields:
             Individual jokes.
         """
-        yield from self._dependency("pyjokes").get_jokes(category=category.value, language=language)
+        yield from self._dependency("pyjokes").get_jokes(
+            category=category.value,
+            language=language,
+        )
 
     # ---------- COWSAY ----------
 
     def cowzy(self, message: str, character: str = "cow") -> str:
-        """Display a message inside a cowsay speech bubble.
+        """Generate and display a cowsay speech bubble.
 
         Args:
             message: Message to display.
@@ -111,10 +143,13 @@ class Fun:
             The generated speech bubble.
         """
         cowsay = self._dependency("cowsay")
-        return self._output(cowsay.get_output_string(character, message))
+
+        return self._output(
+            cowsay.get_output_string(character, message)
+        )
 
     def characters(self) -> list[str]:
-        """Get the available cowsay character names.
+        """Retrieve the available cowsay character names.
 
         Returns:
             A list of available character names.
@@ -122,7 +157,7 @@ class Fun:
         return list(self._dependency("cowsay").char_names)
 
     def random_cow(self, message: str) -> str:
-        """Display a message using a randomly selected cowsay character.
+        """Generate a speech bubble using a random cowsay character.
 
         Args:
             message: Message to display.
@@ -130,20 +165,26 @@ class Fun:
         Returns:
             The generated speech bubble.
         """
-        return self.cowzy(message, random.choice(self.characters()))
+        return self.cowzy(
+            message,
+            random.choice(self.characters()),
+        )
 
     def cowthink(self, message: str, character: str = "cow") -> str:
-        """Display a message inside a cowsay-style thought bubble.
+        """Generate cowsay output using an alternative eye style.
 
         Args:
             message: Message to display.
             character: Cowsay character to use.
 
         Returns:
-            The generated thought bubble.
+            The generated cowsay output.
         """
         cowsay = self._dependency("cowsay")
-        return self._output(cowsay.get_output_string(character, message, eyes="oo"))
+
+        return self._output(
+            cowsay.get_output_string(character, message, eyes="oo")
+        )
 
     # ---------- POKEMON ----------
 
@@ -157,27 +198,38 @@ class Fun:
             The generated Pokémon avatar.
         """
         pokemon = self._dependency("pokemon.skills")
-        return self._output(pokemon.get_avatar(identifier, print_screen=False))
 
-    def pokemon_random(self) -> dict:
+        return self._output(
+            pokemon.get_avatar(identifier, print_screen=False)
+        )
+
+    def pokemon_random(self) -> dict[str, Any]:
         """Retrieve a randomly selected Pokémon.
 
         Returns:
             Information about the selected Pokémon.
         """
         pokemon = self._dependency("pokemon.master")
-        return pokemon.get_pokemon(pokemons=pokemon.catch_em_all())
+
+        return pokemon.get_pokemon(
+            pokemons=pokemon.catch_em_all()
+        )
 
     # ---------- RANDOM FUN ----------
 
     def magic_8_ball(self, question: str) -> str:
         """Generate a random Magic 8 Ball response.
 
+        The question is validated but does not influence the response.
+
         Args:
             question: Question to ask.
 
         Returns:
             A randomly selected response.
+
+        Raises:
+            ValueError: If the question is empty.
         """
         if not question.strip():
             raise ValueError("question cannot be empty.")
@@ -228,6 +280,7 @@ class Fun:
             char.upper() if index % 2 == 0 else char.lower()
             for index, char in enumerate(text)
         )
+
         return self._output(result)
 
     def clapify(self, text: str) -> str:
@@ -240,6 +293,7 @@ class Fun:
             Text with clap emojis between words.
         """
         result = " 👏 ".join(text.split())
+
         return self._output(result)
 
     def reverse(self, text: str) -> str:
@@ -260,7 +314,7 @@ class Fun:
         """Open a random XKCD comic in the default web browser.
 
         Returns:
-            True if the browser successfully accepted the request.
+            Whether the browser successfully accepted the request.
         """
         return webbrowser.open("https://c.xkcd.com/random/comic/")
 
@@ -269,6 +323,123 @@ class Fun:
         """Open a surprise YouTube video in the default web browser.
 
         Returns:
-            True if the browser successfully accepted the request.
+            Whether the browser successfully accepted the request.
         """
-        return webbrowser.open("https://www.youtube.com/watch?v=dQw4w9WgXcQ")
+        return webbrowser.open(
+            "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+        )
+
+    # ---------- RANDOM UTILITIES ----------
+
+    @staticmethod
+    def random_item(iterable: Sequence[T]) -> T:
+        """Select a random item from a sequence.
+
+        Args:
+            iterable: Non-empty sequence to select from.
+
+        Returns:
+            The randomly selected item.
+
+        Raises:
+            IndexError: If the sequence is empty.
+        """
+        return random.choice(iterable)
+
+    @staticmethod
+    def shuffle(iterable: list[T]) -> list[T]:
+        """Return a shuffled copy of a list without modifying the original.
+
+        Args:
+            iterable: List of items to shuffle.
+
+        Returns:
+            A new list containing the shuffled items.
+        """
+        result = iterable.copy()
+        random.shuffle(result)
+
+        return result
+
+    @staticmethod
+    def coin_flip() -> str:
+        """Simulate a coin flip.
+
+        Returns:
+            Either ``"heads"`` or ``"tails"``.
+        """
+        return random.choice(("heads", "tails"))
+
+    @staticmethod
+    def roll_dice(sides: int = 6) -> int:
+        """Simulate rolling a die.
+
+        Args:
+            sides: Number of sides on the die.
+
+        Returns:
+            A random integer between 1 and ``sides``.
+
+        Raises:
+            ValueError: If the number of sides is less than 1.
+        """
+        if sides < 1:
+            raise ValueError("sides must be at least 1.")
+
+        return random.randint(1, sides)
+
+    @staticmethod
+    def repeat_text(text: str, times: int) -> str:
+        """Repeat a string a specified number of times.
+
+        Args:
+            text: Text to repeat.
+            times: Number of repetitions.
+
+        Returns:
+            The repeated string.
+
+        Raises:
+            ValueError: If the repetition count is negative.
+        """
+        if times < 0:
+            raise ValueError("times cannot be negative.")
+
+        return text * times
+
+    @staticmethod
+    def password_generator(length: int = 12) -> str:
+        """Generate a random password containing letters and digits.
+
+        Uses the ``secrets`` module for cryptographically secure
+        random selection.
+
+        Args:
+            length: Number of characters in the password. Must be at
+                least 3 to include all three character categories.
+
+        Returns:
+            A randomly generated password.
+
+        Raises:
+            ValueError: If the requested length is less than 3.
+        """
+        if length < 3:
+            raise ValueError("length must be at least 3.")
+
+        characters = digits + ascii_lowercase + ascii_uppercase
+
+        password = [
+            secrets.choice(digits),
+            secrets.choice(ascii_lowercase),
+            secrets.choice(ascii_uppercase),
+        ]
+
+        password.extend(
+            secrets.choice(characters)
+            for _ in range(length - 3)
+        )
+
+        secrets.SystemRandom().shuffle(password)
+
+        return "".join(password)
